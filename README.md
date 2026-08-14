@@ -1,16 +1,15 @@
-## Tianhao Wu
+# Tianhao Wu
 
-M.Sc. Mechatronics student at FAU Erlangen–Nürnberg.
-Working at the intersection of **deep learning, sequence modelling, and physics-constrained control** — with current hands-on experience in sequence models (LSTM / temporal CNN / attention) and physics-informed losses.
+**Learned compression for 3D point clouds** — M.Sc. Mechatronics @ FAU Erlangen-Nürnberg, thesis on neural point-cloud attribute codecs (sparse convolutions, multiscale entropy models, variable-rate conditioning).
 
-### What I am thinking about
+My work has two halves, and I publish the tooling from both:
 
-My sEMG impedance work taught me that low-error AI predictions still get bolted to classical safety filters because no one can be accountable for a black-box decision. Causality is too brittle a remedy. I am now drawn to **AI world models** — multi-modal, physically grounded predictions whose future is observable and checkable from the prediction itself.
+🔬 **Evaluation you can defend** — reproducing a state-of-the-art codec meant cross-calibrating two evaluation pipelines against the authors' released models until published numbers reproduced digit-for-digit. The discipline that came out of it lives in [**pcc-eval-toolkit**](https://github.com/Tianhao1314/pcc-eval-toolkit): Bjontegaard metrics that refuse to produce numbers the data can't support.
 
-### Where to find more
+⚙️ **Training that survives real clusters** — multi-week training fleets on a shared SLURM cluster with 24 h walltime caps, zero checkpoint loss. Patterns and scripts in [**slurm-resilient-training**](https://github.com/Tianhao1314/slurm-resilient-training): relay chains, durable checkpoints, single-writer guards.
 
-- Blog & longer thinking: [tianhao1314.github.io](https://tianhao1314.github.io)
-- Design-space study: [semg-impedance-prediction](https://github.com/Tianhao1314/semg-impedance-prediction)
-- Email: <Tianhao.Wu.Mechatronik@outlook.com>
+Earlier: learned prediction inside control loops — [sEMG-driven tele-impedance](https://github.com/Tianhao1314/semg-impedance-prediction) (5 models × 3 horizons, MC-Dropout safety analysis).
 
-*M.Sc. Mechatronics · FAU Erlangen–Nürnberg · Currently preparing thesis applications.*
+📝 Research notes & longer write-ups: [tianhao1314.github.io](https://tianhao1314.github.io) · 📫 Tianhao.Wu.Mechatronik@outlook.com
+
+<sub>Thesis results and the full reproduction repo will be released with the thesis.</sub>
