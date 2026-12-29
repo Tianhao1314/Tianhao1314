@@ -4,13 +4,20 @@ I’m seeking a PhD position in **world models for embodied AI**. I’m completi
 
 [Research website](https://tianhao1314.github.io/) · [中文主页](https://tianhao1314.github.io/cn.html) · [Email](mailto:Tianhao.Wu.Mechatronik@outlook.com)
 
-## Master’s research · Learning to compress point cloud colors
+## Master’s research · Point cloud color compression
 
-**I led the method design and experiments.** I extended the [Unicorn](https://github.com/NJUVISION/Unicorn) codec in PyTorch, trained one model across nine rate settings and evaluated the resulting bitstreams.
+I led the design and implementation of a codec that achieved **state-of-the-art (SOTA) rate–distortion performance** in my 10-bit 8iVFB and Owlii tests. It used fewer bits than both MPEG G-PCC v23 and Unicorn at matched color quality on all eight static test frames.
 
-Unicorn used a coarse reconstruction to predict color. I noticed that the next stage saw only the prediction error. I redesigned that stage to use the coarse reconstruction too, then trained matched variants to isolate the effect. I traced the savings to a shift in how the encoder spent its bits across resolutions.
+**Average attribute bitrate saved by my model** · Four frames per dataset, one from each sequence. I computed BD-rate over the quality range shared by each pair of curves.
 
-My full model reduced attribute BD-rate by **17.1% on 8iVFB** and **14.6% on Owlii** relative to the public Unicorn models at matched YUV-PSNR. Each result averages four static frames with 10-bit geometry.
+| Reference codec | Quality matched | 8iVFB | Owlii |
+| --- | --- | ---: | ---: |
+| MPEG G-PCC v23 | YUV-PSNR | **34.4%** | **38.5%** |
+| MPEG G-PCC v23 | Y-PSNR | 39.9% | 41.7% |
+| Unicorn | YUV-PSNR | 17.1% | 14.6% |
+| Unicorn | Y-PSNR | 20.1% | 17.4% |
+
+I extended [Unicorn](https://github.com/NJUVISION/Unicorn) in PyTorch and trained a single model across nine rate settings. I redesigned how the encoder uses a coarse reconstruction to represent color prediction errors. By training matched variants and counting bits at each resolution, I found that spending more bits at coarse scales reduced the total bitrate.
 
 [How I tested the idea](https://github.com/Tianhao1314/Tianhao1314/blob/main/research/point-cloud-color.md) · [Compare the results](https://tianhao1314.github.io/#compression) · [中文研究介绍](https://tianhao1314.github.io/cn.html#compression)
 
