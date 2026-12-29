@@ -4,13 +4,23 @@ I’m seeking a PhD position in **world models for embodied AI**. I’m completi
 
 [Research website](https://tianhao1314.github.io/) · [中文主页](https://tianhao1314.github.io/cn.html) · [Email](mailto:Tianhao.Wu.Mechatronik@outlook.com)
 
-## What should a robot remember before it acts?
+## Master’s research · Learning to compress point cloud colors
+
+**I led the method design and experiments.** I extended the [Unicorn](https://github.com/NJUVISION/Unicorn) codec in PyTorch, trained one model across nine rate settings and evaluated the resulting bitstreams.
+
+Unicorn used a coarse reconstruction to predict color. I noticed that the next stage saw only the prediction error. I redesigned that stage to use the coarse reconstruction too, then trained matched variants to isolate the effect. I traced the savings to a shift in how the encoder spent its bits across resolutions.
+
+My full model reduced attribute BD-rate by **17.1% on 8iVFB** and **14.6% on Owlii** relative to the public Unicorn models at matched YUV-PSNR. Each result averages four static frames with 10-bit geometry.
+
+[How I tested the idea](https://github.com/Tianhao1314/Tianhao1314/blob/main/research/point-cloud-color.md) · [Compare the results](https://tianhao1314.github.io/#compression) · [中文研究介绍](https://tianhao1314.github.io/cn.html#compression)
+
+## PhD interests · What should a robot remember before it acts?
 
 A robot can push the same object near its center or near an edge. What geometry, motion and contact information must a compact 3D representation retain to predict the different outcomes?
 
-My master’s research in **point cloud compression** taught me to measure what a compact representation preserves when reconstructing a scene. In a separate **teleoperation simulation**, I learned equations for how position and stiffness change over time. For my PhD, I want to study which details of a scene matter for predicting the consequences of an action over multiple steps.
+In compression, I measured how much information a model needs to reconstruct a scene. In a separate teleoperation simulation, I learned equations for how position and stiffness change over time. For my PhD, I want to study which details a model needs to predict the consequences of a sequence of actions.
 
-## Selected work
+## Other selected work
 
 | Area | Work and evidence |
 | --- | --- |
