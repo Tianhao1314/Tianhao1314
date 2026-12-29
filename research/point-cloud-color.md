@@ -20,6 +20,31 @@ My codec achieved **state-of-the-art (SOTA) rate–distortion performance** in m
 
 Each reference has its own rate–distortion curve. I computed the BD-rate against each reference separately, using only the quality interval shared with my model. For G-PCC, the overlap spanned 58–73% of the combined quality range across the frame and metric pairs. The percentages describe color bits only. Geometry bits are excluded.
 
+## Frame-level results
+
+The table gives positive savings. The chart uses signed BD-rate, so a point further left indicates fewer color bits at matched quality. Each dataset mean gives the four frames equal weight.
+
+![Frame-level BD-rate against G-PCC v23 and Unicorn for color and luminance. Every frame shows a reduction.](figures/bd-rate.svg)
+
+The mean hides a wide spread. Relative to Unicorn at matched YUV-PSNR, my model saved **5.3% on Soldier** and **34.5% on Redandblack**. These measurements describe the sampled frames. They do not measure temporal compression or stability over an entire sequence.
+
+### Rate–distortion curves
+
+I used Akima interpolation of log attribute bitrate as a function of PSNR to compute BD-rate. The lines here simply connect measurements. Each plot uses a logarithmic bitrate axis. Higher PSNR at the same bitrate is better.
+
+[Choose a frame and inspect measured values and integration intervals](https://tianhao1314.github.io/#rd-explorer) · [中文交互图](https://tianhao1314.github.io/cn.html#rd-explorer)
+
+![Color quality versus attribute bitrate on four 8iVFB and four Owlii frames, with six G-PCC, nine Unicorn and nine proposed-model points per frame.](figures/rd-yuv.svg)
+
+<details>
+<summary>Show the eight luminance curves (Y-PSNR)</summary>
+
+![Luminance rate–distortion curves for the same eight frames and three codecs.](figures/rd-y.svg)
+
+</details>
+
+Test data came from 8iVFB © 8i Corporation, E. d’Eon et al., MPEG m40059 (2017), and [Owlii](https://mpeg.expert/pcc/index.html%3Fpage_id=1083.html) © Owlii Inc., Y. Xu, Y. Lu and Z. Wen, *Owlii Dynamic human mesh sequence dataset*, ISO/IEC JTC1/SC29/WG11 m41658, 120th MPEG Meeting, Macau, October 2017.
+
 ## The design decision
 
 Imagine two points with the same error in predicted color. One might belong to a smooth surface and the other to a sharp boundary. Should the encoder keep the same information about both?

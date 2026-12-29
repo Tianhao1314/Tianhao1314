@@ -17,6 +17,10 @@ I led the design and implementation of a codec that achieved **state-of-the-art 
 | Unicorn | YUV-PSNR | 17.1% | 14.6% |
 | Unicorn | Y-PSNR | 20.1% | 17.4% |
 
+[![Attribute BD-rate for each of the eight frames, with G-PCC v23 and Unicorn as references. All values are negative for both metrics.](https://raw.githubusercontent.com/Tianhao1314/Tianhao1314/main/research/figures/bd-rate.svg)](https://tianhao1314.github.io/#rd-explorer)
+
+Against Unicorn, YUV bitrate savings ranged from **5.3% on Soldier** to **34.5% on Redandblack**. [Inspect all eight rate–distortion curves and the measured points](https://tianhao1314.github.io/#rd-explorer).
+
 I extended [Unicorn](https://github.com/NJUVISION/Unicorn) in PyTorch and trained a single model across nine rate settings. I redesigned how the encoder uses a coarse reconstruction to represent color prediction errors. By training matched variants and counting bits at each resolution, I found that spending more bits at coarse scales reduced the total bitrate.
 
 [How I tested the idea](https://github.com/Tianhao1314/Tianhao1314/blob/main/research/point-cloud-color.md) · [Compare the results](https://tianhao1314.github.io/#compression) · [中文研究介绍](https://tianhao1314.github.io/cn.html#compression)
