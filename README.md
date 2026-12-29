@@ -1,17 +1,21 @@
-# Tianhao Wu
+# Tianhao Wu · 吴天昊
 
-**Learned compression for 3D point clouds** — M.Sc. Mechatronics @ FAU Erlangen-Nürnberg, thesis on neural point-cloud attribute codecs (sparse convolutions, multiscale entropy models, variable-rate conditioning).
+I study **3D vision and learned point cloud compression**. I’m finishing an M.Sc. in Mechatronics at FAU Erlangen-Nürnberg (expected February 2027) and seeking a PhD position in computer vision.
 
-🎯 **Graduating 2026 · seeking roles in point-cloud / 3D compression & neural codecs** · `PyTorch` `MinkowskiEngine` `SLURM` `G-PCC / MPEG-PCC evaluation`
+[Research website](https://tianhao1314.github.io/) · [中文主页](https://tianhao1314.github.io/cn.html) · [Email](mailto:Tianhao.Wu.Mechatronik@outlook.com)
 
-My work has two halves, and I publish the tooling from both:
+At FAU’s Multimedia Communications and Signal Processing chair, I designed and implemented models for compressing point cloud color, trained them on a shared GPU cluster, and ran controlled experiments to measure the trade-off between bitrate, reconstruction quality and decoding time.
 
-🔬 **Evaluation you can defend** — reproducing a state-of-the-art codec meant cross-calibrating two evaluation pipelines against the authors' released models until published numbers reproduced digit-for-digit. The discipline that came out of it lives in [**pcc-eval-toolkit**](https://github.com/Tianhao1314/pcc-eval-toolkit): Bjontegaard metrics that refuse to produce numbers the data can't support.
+## Selected work
 
-⚙️ **Training that survives real clusters** — multi-week training fleets on a shared SLURM cluster with 24 h walltime caps, zero checkpoint loss. Patterns and scripts in [**slurm-resilient-training**](https://github.com/Tianhao1314/slurm-resilient-training): relay chains, durable checkpoints, single-writer guards.
+| Research question | What I built or tested |
+| --- | --- |
+| [How do two point cloud datasets differ?](https://github.com/Tianhao1314/pcc-corpus-probe) | I built a Python tool that compares occupancy distributions across octree levels. [Explore a synthetic example](https://tianhao1314.github.io/#experiment) where similar means hide different distributions. |
+| [When is a bitrate comparison valid?](https://github.com/Tianhao1314/pcc-eval-toolkit) | I implemented BD-rate and BD-quality checks, a matched-quality comparison for single measurements, and tests for codec reproducibility. |
+| [Can I reproduce PCGCv2’s geometry results?](https://github.com/Tianhao1314/pcgcv2-reproduction) | I evaluated the authors’ released checkpoints at 28 operating points on 8iVFB. The largest D1 or D2 PSNR difference from their reference tables was **0.0025 dB**. [Report](https://github.com/Tianhao1314/pcgcv2-reproduction/blob/main/report/PCGCv2_Reproduction_Report.pdf) |
 
-Earlier: learned prediction inside control loops — [sEMG-driven tele-impedance](https://github.com/Tianhao1314/semg-impedance-prediction) (5 models × 3 horizons, MC-Dropout safety analysis).
+## Engineering and earlier work
 
-📝 Research notes & longer write-ups: [tianhao1314.github.io](https://tianhao1314.github.io) · 📫 Tianhao.Wu.Mechatronik@outlook.com
-
-<sub>Thesis results and the full reproduction repo will be released with the thesis.</sub>
+- [Training across Slurm time limits](https://github.com/Tianhao1314/slurm-resilient-training) — Bash templates for resuming GPU jobs from checkpoints and coordinating writers.
+- [Prediction for robotic teleoperation](https://github.com/Tianhao1314/semg-impedance-prediction) — a simulation comparing five sequence models over three prediction horizons using synthetic sEMG and motion signals.
+- [Point cloud compression notes](https://github.com/Tianhao1314/pcc-notes) — five chapters, a reading map and an English–Chinese glossary.
